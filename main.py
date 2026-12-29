@@ -15,6 +15,7 @@ from assistant import session
 from assistant.graph_builder import get_graph
 
 from routers import auth_routes
+from routers import password_reset_routes
 from routers import transport_routes
 from routers import nearby_routes
 from routers import budget_routes
@@ -74,6 +75,7 @@ app.add_middleware(
 # ============================================================
 
 app.include_router(auth_routes.router)
+app.include_router(password_reset_routes.router)
 app.include_router(transport_routes.router)
 app.include_router(nearby_routes.router)
 app.include_router(budget_routes.router)

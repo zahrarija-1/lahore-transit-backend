@@ -23,7 +23,7 @@ from config import (
     JWT_ALGORITHM,
     JWT_SECRET_KEY,
 )
-from supabase_client import supabase, supabase_admin
+from supabase_client import supabase_auth, supabase_admin
 from fastapi.security import HTTPAuthorizationCredentials, HTTPBearer
 DB_PATH = "transit_ai.db"
 
@@ -167,7 +167,7 @@ def get_user_by_email(email):
 
 def create_user(email, password, full_name):
     try:
-        response = supabase.auth.sign_up({
+        response = supabase_auth.auth.sign_up({
             "email": email,
             "password": password,
             "options": {

@@ -69,9 +69,9 @@ def login(request: LoginRequest):
     email = request.email.lower().strip()
 
     try:
-        from supabase_client import supabase
+        from supabase_client import supabase_auth
 
-        response = supabase.auth.sign_in_with_password({
+        response = supabase_auth.auth.sign_in_with_password({
             "email": email,
             "password": request.password
         })
